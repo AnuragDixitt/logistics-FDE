@@ -1,0 +1,26 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+pydantic==2.11.5
+PyJWT==2.12.1
+bcrypt==5.0.0
+# Query builder (dialect-aware SQL) and the Postgres driver. SQLite (stdlib) is
+# still the default for local dev/tests; set DATABASE_URL to switch the API to
+# Postgres / Supabase.
+pypika==0.48.9
+psycopg[binary]==3.2.3
+# Client-side connection pool. Without it, every db() call to remote Postgres
+# pays a full TCP+TLS+SCRAM handshake; the pool keeps warm connections so that
+# handshake cost (the dominant latency against a remote Supabase) is paid once at
+# startup, not per query. Only used on the Postgres branch.
+psycopg_pool==3.2.4
+# Required by FastAPI for multipart/form-data uploads (document OCR scan endpoint).
+python-multipart==0.0.20
+# Image handling for OCR. Pillow is light; the OCR engines below are optional and
+# heavy — install whichever you prefer for best-in-class open-source extraction.
+Pillow==11.3.0
+# Optional OCR engines (pick one). Probed at runtime in this order: PaddleOCR is
+# the most accurate on real-world photos, EasyOCR is the easiest pure-pip install,
+# Tesseract is the lightest (needs the system `tesseract` binary).
+#   paddleocr
+#   easyocr
+#   pytesseract

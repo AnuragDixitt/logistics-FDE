@@ -1,0 +1,32 @@
+node_modules/
+.next/
+apps/web/.next/
+out/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+# Local secrets / scratch (contains the Supabase DB password)
+sup.txt
+.venv/
+__pycache__/
+*.pyc
+*.db
+# Local proof-document uploads (fallback when Supabase Storage isn't configured)
+services/api/uploads/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# design-sync (claude.ai/design import). Durable inputs under .design-sync/
+# (config.json, NOTES.md, conventions.md, previews/, overrides/) ARE committed;
+# everything below is regenerated scratch / machine state.
+.ds-sync/
+ds-bundle/
+# ds-tailwind/ holds committed re-sync inputs (input.css, compile.mjs); only the
+# generated stylesheet is scratch.
+ds-tailwind/ds-styles.css
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules

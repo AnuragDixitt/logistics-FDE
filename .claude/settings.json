@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "PowerShell(python -m unittest tests.test_api.ApiWorkflowTests.test_created_trip_assigns_party_orgs_for_cross_org_visibility 2>&1)",
+      "PowerShell(python -c \"import multipart; print\\('python-multipart OK', multipart.__version__\\)\" 2>&1)",
+      "PowerShell(python -c \"import PIL; print\\('Pillow OK', PIL.__version__\\)\" 2>&1)",
+      "PowerShell(python -m pip install \"python-multipart==0.0.20\" 2>&1)"
+    ]
+  }
+}
