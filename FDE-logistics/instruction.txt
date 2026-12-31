@@ -1,0 +1,6 @@
+py -0p
+cd C:\path\to\project
+py -3.12 -m venv .venv
+
+#To activate the env
+.\.venv\Scripts\Activate.ps1
